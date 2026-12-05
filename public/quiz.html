@@ -72,11 +72,9 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(112px, 22vw, 184px);
-      align-items: center;
-      gap: clamp(12px, 4vw, 38px);
+      position: relative;
       margin: 0 auto 34px;
+      padding: 10px 0 0;
     }
 
     .brand-copy {
@@ -119,8 +117,10 @@
     }
 
     .mascot-wrap {
-      position: relative;
-      flex: 0 0 clamp(112px, 22vw, 184px);
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: clamp(76px, 11vw, 100px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
@@ -239,6 +239,106 @@
       opacity: 0.7;
     }
 
+    .quiz-area {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #c9c4da;
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: #211f31;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff7b54, #f44591 54%, #9a65ff);
+      transition: width 180ms ease;
+    }
+
+    #question-text,
+    #completion h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      line-height: 1.35;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer-option {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 16px;
+      color: #f7f5ff;
+      background: #211f31;
+      font: inherit;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .answer-option:hover {
+      transform: translateY(-2px);
+      border-color: #9a80db;
+      background: #2b2740;
+    }
+
+    .answer-option:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .answer-letter {
+      flex: 0 0 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(182 154 255 / 30%);
+      border-radius: 10px;
+      color: #c3b4ff;
+      background: rgb(182 154 255 / 10%);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    #completion {
+      padding: 28px 8px;
+      text-align: center;
+    }
+
+    #completion p {
+      margin: 0;
+      color: #d7d2e7;
+      line-height: 1.6;
+    }
+
     #status {
       min-height: 1.5em;
       margin: 18px 0 0;
@@ -275,9 +375,8 @@
       }
 
       .hero {
-        grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 120px);
-        gap: 14px;
-        margin-bottom: 30px;
+        margin-bottom: 26px;
+        padding: 0 0 78px;
       }
 
       .eyebrow {
@@ -290,7 +389,11 @@
       }
 
       .mascot-wrap {
-        flex-basis: clamp(88px, 26vw, 120px);
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        width: 70px;
+        transform: translateX(50%) rotate(4deg);
       }
     }
 
@@ -311,7 +414,7 @@
         <div class="brand-copy">
           <p class="eyebrow">Izaberi svoj put kroz kod</p>
           <h1 id="title">Sorting <span>Kodee</span></h1>
-          <p class="tagline">Saznaj kom <strong>branch-u</strong> pripadaš!</p>
+          <p class="tagline">Saznaj kom <strong>BRANCH-u</strong> pripadaš!</p>
         </div>
         <div class="mascot-wrap">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodee-mascot-regular.svg" alt="Kodee, Kotlin maskota JetBrainsa">
@@ -325,6 +428,23 @@
           <input id="name" placeholder="Tvoje ime" maxlength="30" autocomplete="nickname" required>
           <button id="start" type="submit">Start</button>
         </form>
+        <section id="quiz" class="quiz-area" aria-labelledby="question-text" hidden>
+          <div class="quiz-meta">
+            <span id="question-count"></span>
+            <span>10 pitanja</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Napredak kviza" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="question-stage">
+            <h2 id="question-text" tabindex="-1"></h2>
+            <div id="answers" class="answers"></div>
+          </div>
+          <div id="completion" hidden>
+            <h2>Kviz je završen!</h2>
+            <p id="completion-message">Šaljemo tvoje odgovore...</p>
+          </div>
+        </section>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <p class="credit"><a href="https://kotlinfoundation.org/guidelines/#iv-mascot-kodee" target="_blank" rel="noreferrer">Kodee by JetBrains s.r.o. · CC BY 4.0</a></p>
@@ -334,11 +454,175 @@
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
+    const questions = [
+      {
+        text: 'U escape room-u si. Ti si onaj koji…',
+        options: [
+          { id: 'a', text: 'rastavlja mehanizam da vidi kako brava radi' },
+          { id: 'b', text: 'primeti sitan trag koji su svi prevideli' },
+          { id: 'c', text: 'traži obrazac u brojevima i šiframa' },
+          { id: 'd', text: 'organizuje ko šta pretražuje, da se ništa ne propusti' },
+        ],
+      },
+      {
+        text: 'Dobio si domaći iz programiranja. Kad ga rešiš, ti još…',
+        options: [
+          { id: 'a', text: 'razmišljaš kako da radi brže i troši manje memorije' },
+          { id: 'b', text: 'središ lep ispis ili interfejs, iako niko nije tražio' },
+          { id: 'c', text: 'smisliš gomilu test primera i graničnih slučajeva' },
+          { id: 'd', text: 'rasporediš kod u fajlove i funkcije, da bude uredno' },
+        ],
+      },
+      {
+        text: 'Kod ne radi, a rok je sutra. Ti…',
+        options: [
+          { id: 'a', text: 'ideš kroz debugger liniju po liniju i gledaš šta se dešava u memoriji' },
+          { id: 'b', text: 'ubaciš ispise svuda i tražiš obrazac u izlazu' },
+          { id: 'c', text: 'probaš potpuno drugačiji pristup, možda je sama ideja pogrešna' },
+          { id: 'd', text: 'vratiš se na poslednju verziju koja je radila i ideš korak po korak' },
+        ],
+      },
+      {
+        text: 'Koji zadatak na vežbama bi najradije radio?',
+        options: [
+          { id: 'a', text: 'da napišeš nešto što pokazuje šta se dešava u memoriji kad se program pokrene' },
+          { id: 'b', text: 'da izmeriš brzinu dva algoritma i nacrtaš grafik poređenja' },
+          { id: 'c', text: 'da napraviš malu aplikaciju sa lepim interfejsom' },
+          { id: 'd', text: 'da isprobaš novu tehnologiju koju niko u grupi ne zna' },
+        ],
+      },
+      {
+        text: 'Šta ti je najlepše u programiranju?',
+        options: [
+          { id: 'a', text: 'što konačno razumeš kako računar zaista radi' },
+          { id: 'b', text: 'što uvek ima nešto novo da se nauči' },
+          { id: 'c', text: 'što nešto jednom središ kako treba i onda radi samo, iz dana u dan' },
+          { id: 'd', text: 'što je sve ili tačno ili netačno, nema „otprilike“' },
+        ],
+      },
+      {
+        text: 'Prvi dan na praksi, mentor ti da da sam biraš prvi zadatak:',
+        options: [
+          { id: 'a', text: 'da otkriješ zašto je jedan deo aplikacije spor' },
+          { id: 'b', text: 'da središ ekran na koji se korisnici stalno žale' },
+          { id: 'c', text: 'da uloviš misteriozan bag koji se javlja samo ponekad' },
+          { id: 'd', text: 'da iz podataka otkriješ koju funkciju korisnici najviše koriste' },
+        ],
+      },
+      {
+        text: 'Aplikacija koju najčešće otvaraš, kad izuzmeš društvene mreže:',
+        options: [
+          { id: 'a', text: 'kalendar ili to-do lista' },
+          { id: 'b', text: 'Pinterest' },
+          { id: 'c', text: 'nešto što prati statistiku (Strava, screen time, potrošnja)' },
+          { id: 'd', text: 'Wikipedia' },
+        ],
+      },
+      {
+        text: 'Omiljena igrica?',
+        options: [
+          { id: 'a', text: 'Minecraft' },
+          { id: 'b', text: 'Counter-Strike' },
+          { id: 'c', text: 'EA FC (FIFA)' },
+          { id: 'd', text: 'Stardew Valley' },
+          { id: 'e', text: 'Ne igram igrice' },
+        ],
+      },
+      {
+        text: 'Dobiješ Lego. Ti…',
+        options: [
+          { id: 'a', text: 'pratiš uputstvo i sve mora da bude savršeno' },
+          { id: 'b', text: 'uzmeš Technic set sa motorima i zupčanicima' },
+          { id: 'c', text: 'prvo sortiraš kockice po bojama, pa tek onda kreneš' },
+          { id: 'd', text: 'napraviš nešto svoje, lepše od onog na kutiji' },
+        ],
+      },
+      {
+        text: 'Šta te najviše nervira kad radiš u timu?',
+        options: [
+          { id: 'a', text: 'kad niko ne zna ko šta radi i dokle je stigao' },
+          { id: 'b', text: 'kad je nešto urađeno kako treba, ali izgleda traljavo' },
+          { id: 'c', text: 'kad se odluke donose „od oka“, bez ikakvih brojeva' },
+          { id: 'd', text: 'kad svi rade samo ono što je sigurno i niko ne proba ništa novo' },
+        ],
+      },
+    ];
     const playButton = document.getElementById('play');
     const form = document.getElementById('form');
     const nameInput = document.getElementById('name');
-    const startButton = document.getElementById('start');
     const status = document.getElementById('status');
+    const quiz = document.getElementById('quiz');
+    const questionCount = document.getElementById('question-count');
+    const progressTrack = document.querySelector('.progress-track');
+    const progressFill = document.getElementById('progress-fill');
+    const questionStage = document.getElementById('question-stage');
+    const questionText = document.getElementById('question-text');
+    const answers = document.getElementById('answers');
+    const completion = document.getElementById('completion');
+    const completionMessage = document.getElementById('completion-message');
+    let playerName = '';
+    let questionIndex = 0;
+    let latestSubmission = 0;
+
+    function renderQuestion() {
+      const question = questions[questionIndex];
+      questionCount.textContent = `Pitanje ${questionIndex + 1} / ${questions.length}`;
+      progressTrack.setAttribute('aria-valuenow', String(questionIndex));
+      progressFill.style.width = `${(questionIndex / questions.length) * 100}%`;
+      questionText.textContent = question.text;
+      answers.replaceChildren(...question.options.map((option) => {
+        const button = document.createElement('button');
+        const letter = document.createElement('span');
+        const text = document.createElement('span');
+        button.className = 'answer-option';
+        button.type = 'button';
+        letter.className = 'answer-letter';
+        letter.textContent = option.id;
+        text.textContent = option.text;
+        button.append(letter, text);
+        button.addEventListener('click', () => submitAnswer(option));
+        return button;
+      }));
+      questionText.focus();
+    }
+
+    function submitAnswer(option) {
+      if (!socket.connected) {
+        status.textContent = 'Nema veze sa serverom. Odgovor nije poslat.';
+        return;
+      }
+
+      const questionNumber = questionIndex + 1;
+      const submissionNumber = ++latestSubmission;
+      status.textContent = 'Šaljem odgovor...';
+      socket.emit('quiz:submit', {
+        name: playerName,
+        question: questionNumber,
+        answer: { id: option.id, text: option.text },
+        answers: [`Pitanje ${questionNumber}: ${option.id} - ${option.text}`],
+      }, (res) => {
+        if (submissionNumber !== latestSubmission) return;
+        if (!res?.ok) {
+          const error = res?.error || 'Slanje odgovora nije uspelo.';
+          status.textContent = error;
+          if (questionNumber === questions.length) completionMessage.textContent = error;
+          return;
+        }
+        status.textContent = questionNumber === questions.length ? 'Svi odgovori su uspešno poslati!' : '';
+        if (questionNumber === questions.length) completionMessage.textContent = 'Svi odgovori su uspešno poslati. Hvala na igranju!';
+      });
+
+      questionIndex += 1;
+      if (questionIndex === questions.length) {
+        questionStage.hidden = true;
+        completion.hidden = false;
+        questionCount.textContent = `${questions.length} / ${questions.length} pitanja`;
+        progressTrack.setAttribute('aria-valuenow', String(questions.length));
+        progressFill.style.width = '100%';
+        return;
+      }
+      renderQuestion();
+    }
 
     playButton.addEventListener('click', () => {
       playButton.hidden = true;
@@ -361,15 +645,11 @@
         status.textContent = 'Nema veze sa serverom.';
         return;
       }
-      status.textContent = 'Šaljem...';
-      startButton.disabled = true;
-      socket.emit('quiz:submit', {
-        name: nameInput.value,
-        answers: [],
-      }, (res) => {
-        status.textContent = res?.ok ? 'Uspešno poslato!' : (res?.error || 'Slanje nije uspelo.');
-        startButton.disabled = Boolean(res?.ok);
-      });
+      playerName = nameInput.value;
+      form.hidden = true;
+      quiz.hidden = false;
+      status.textContent = '';
+      renderQuestion();
     });
   </script>
 </body>
