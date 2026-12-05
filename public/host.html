@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host</title>
+</head>
+<body>
+  <h1>Host</h1>
+  <ul id="results"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    // na svako (ponovno) povezivanje prijavi se kao host
+    socket.on('connect', () => socket.emit('host:join'));
+
+    socket.on('host:result', (result) => {
+      const li = document.createElement('li');
+      li.textContent = `${result.name}: ${result.answers.join(', ')}`;
+      document.getElementById('results').appendChild(li);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kviz</title>
+</head>
+<body>
+  <h1>Kviz</h1>
+  <form id="form">
+    <input id="name" placeholder="Tvoje ime" maxlength="30" required>
+    <input id="answer" placeholder="Probni odgovor">
+    <button>Pošalji</button>
+  </form>
+  <p id="status"></p>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const status = document.getElementById('status');
+
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!socket.connected) {
+        status.textContent = 'Nema veze sa serverom.';
+        return;
+      }
+      status.textContent = 'Šaljem...';
+      socket.emit('quiz:submit', {
+        name: document.getElementById('name').value,
+        answers: [document.getElementById('answer').value],
+      }, (res) => {
+        status.textContent = res.ok ? 'Poslato!' : res.error;
+      });
+    });
+  </script>
+</body>
+</html>
