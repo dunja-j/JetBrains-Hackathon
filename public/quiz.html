@@ -3,34 +3,372 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kviz</title>
+  <meta name="theme-color" content="#191727">
+  <title>Sorting Kodee</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      overflow-x: hidden;
+      color: #f7f5ff;
+      background:
+        radial-gradient(ellipse at 14% 12%, rgb(128 83 255 / 24%), transparent 34%),
+        radial-gradient(ellipse at 87% 82%, rgb(0 196 210 / 16%), transparent 34%),
+        #191727;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100%, 760px);
+    }
+
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 6vw, 56px);
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgb(43 39 63 / 96%), rgb(29 27 44 / 97%));
+      box-shadow: 0 28px 90px rgb(5 4 14 / 45%), inset 0 1px rgb(255 255 255 / 8%);
+      text-align: center;
+    }
+
+    .game-card::before,
+    .game-card::after {
+      position: absolute;
+      z-index: 0;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgb(255 255 255 / 5%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .game-card::before {
+      top: -115px;
+      left: -90px;
+      box-shadow: 0 0 0 25px rgb(255 255 255 / 2%), 0 0 0 50px rgb(255 255 255 / 2%);
+    }
+
+    .game-card::after {
+      right: -120px;
+      bottom: -120px;
+      box-shadow: 0 0 0 25px rgb(255 255 255 / 2%), 0 0 0 50px rgb(255 255 255 / 2%);
+    }
+
+    .hero,
+    .play-area,
+    .credit {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(112px, 22vw, 184px);
+      align-items: center;
+      gap: clamp(12px, 4vw, 38px);
+      margin: 0 auto 34px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #a9a0c6;
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
+      font-weight: 850;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    .hero h1 span {
+      color: inherit;
+    }
+
+    .tagline {
+      margin: 22px 0 0;
+      color: #d7d2e7;
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .tagline strong {
+      color: #b6a2ff;
+      font-weight: 750;
+    }
+
+    .mascot-wrap {
+      position: relative;
+      flex: 0 0 clamp(112px, 22vw, 184px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 38% 62% 55% 45% / 45% 42% 58% 55%;
+      background: linear-gradient(145deg, rgb(255 255 255 / 12%), rgb(126 92 214 / 12%));
+      box-shadow: 0 0 55px rgb(167 123 255 / 17%);
+      transform: rotate(4deg);
+    }
+
+    .mascot-wrap img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 14px rgb(0 0 0 / 28%));
+      transform: rotate(-4deg);
+    }
+
+    .play-area {
+      display: grid;
+      justify-items: center;
+      min-height: 78px;
+    }
+
+    #play,
+    #start {
+      min-height: 62px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(110deg, #ff7b54, #f44591 54%, #9a65ff);
+      box-shadow: 0 8px 0 #773c9b, 0 15px 32px rgb(236 75 153 / 25%), inset 0 1px rgb(255 255 255 / 30%);
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+    }
+
+    #play {
+      width: min(100%, 330px);
+      min-height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .play-icon {
+      font-size: 1rem;
+    }
+
+    #start {
+      width: 100%;
+    }
+
+    #play:hover,
+    #start:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow: 0 5px 0 #773c9b, 0 18px 38px rgb(236 75 153 / 35%), inset 0 1px rgb(255 255 255 / 30%);
+      transform: translateY(3px);
+    }
+
+    #play:active,
+    #start:active:not(:disabled) {
+      box-shadow: 0 2px 0 #773c9b, 0 8px 18px rgb(236 75 153 / 25%);
+      transform: translateY(6px);
+    }
+
+    #play:focus-visible,
+    #start:focus-visible,
+    #name:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+
+    #form {
+      width: min(100%, 370px);
+      text-align: left;
+    }
+
+    #form h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      text-align: center;
+    }
+
+    #name {
+      width: 100%;
+      min-height: 56px;
+      margin-bottom: 16px;
+      padding: 0 17px;
+      border: 1px solid #514b68;
+      border-radius: 14px;
+      color: #f7f5ff;
+      background: #211f31;
+      font: inherit;
+      font-size: 1rem;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    #name:focus-visible {
+      border-color: #b69aff;
+      box-shadow: 0 0 0 3px rgb(182 154 255 / 17%);
+    }
+
+    #name::placeholder {
+      color: #aaa4bd;
+    }
+
+    #start:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    #status {
+      min-height: 1.5em;
+      margin: 18px 0 0;
+      color: #c9c4da;
+      text-align: center;
+    }
+
+    .credit {
+      margin: 22px 0 0;
+      color: #9e98b2;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .credit a {
+      color: #c3b4ff;
+      text-decoration-color: rgb(195 180 255 / 45%);
+      text-underline-offset: 3px;
+    }
+
+    .credit a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .game-card {
+        padding: 28px 20px 24px;
+        border-radius: 26px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 120px);
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+      }
+
+      .tagline {
+        margin-top: 16px;
+      }
+
+      .mascot-wrap {
+        flex-basis: clamp(88px, 26vw, 120px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Kviz</h1>
-  <form id="form">
-    <input id="name" placeholder="Tvoje ime" maxlength="30" required>
-    <input id="answer" placeholder="Probni odgovor">
-    <button>Pošalji</button>
-  </form>
-  <p id="status"></p>
+  <main>
+    <section class="game-card" aria-labelledby="title">
+      <header class="hero">
+        <div class="brand-copy">
+          <p class="eyebrow">Izaberi svoj put kroz kod</p>
+          <h1 id="title">Sorting <span>Kodee</span></h1>
+          <p class="tagline">Saznaj kom <strong>branch-u</strong> pripadaš!</p>
+        </div>
+        <div class="mascot-wrap">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodee-mascot-regular.svg" alt="Kodee, Kotlin maskota JetBrainsa">
+        </div>
+      </header>
+
+      <div class="play-area">
+        <button id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span> Play</button>
+        <form id="form" hidden>
+          <h2>Kako da te zovemo?</h2>
+          <input id="name" placeholder="Tvoje ime" maxlength="30" autocomplete="nickname" required>
+          <button id="start" type="submit">Start</button>
+        </form>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="credit"><a href="https://kotlinfoundation.org/guidelines/#iv-mascot-kodee" target="_blank" rel="noreferrer">Kodee by JetBrains s.r.o. · CC BY 4.0</a></p>
+    </section>
+  </main>
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
+    const playButton = document.getElementById('play');
+    const form = document.getElementById('form');
+    const nameInput = document.getElementById('name');
+    const startButton = document.getElementById('start');
     const status = document.getElementById('status');
 
-    document.getElementById('form').addEventListener('submit', (e) => {
+    playButton.addEventListener('click', () => {
+      playButton.hidden = true;
+      form.hidden = false;
+      nameInput.focus();
+    });
+
+    nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
+      nameInput.value = nameInput.value.trim();
+      if (!nameInput.value) {
+        nameInput.setCustomValidity('Unesi svoje ime.');
+        nameInput.reportValidity();
+        return;
+      }
+      nameInput.setCustomValidity('');
       if (!socket.connected) {
         status.textContent = 'Nema veze sa serverom.';
         return;
       }
       status.textContent = 'Šaljem...';
+      startButton.disabled = true;
       socket.emit('quiz:submit', {
-        name: document.getElementById('name').value,
-        answers: [document.getElementById('answer').value],
+        name: nameInput.value,
+        answers: [],
       }, (res) => {
-        status.textContent = res.ok ? 'Poslato!' : res.error;
+        status.textContent = res?.ok ? 'Uspešno poslato!' : (res?.error || 'Slanje nije uspelo.');
+        startButton.disabled = Boolean(res?.ok);
       });
     });
   </script>
