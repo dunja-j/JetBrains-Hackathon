@@ -58,15 +58,15 @@ class Player {
 
   // pozicije kucica na mapi
   static categoryPositionMap = new Map([
-    ['SWE', [-347, -160]],
-    ['DATA', [-146, -206]],
-    ['DevOps', [222, -196]],
-    ['WEB', [346, -15]],
-    ['ML', [156, 97]],
-    ['QA', [-298, 47]],
+    ['SWE', [-275, -150]],
+    ['DATA', [0, -245]],
+    ['DevOps', [275, -150]],
+    ['WEB', [275, 175]],
+    ['ML', [0, 245]],
+    ['QA', [-275, 175]],
   ]);
 
-  constructor(name, question = 0, answers = [], x = -11, y = -72) {
+  constructor(name, question = 0, answers = [], x = 0, y = 0) {
     this.name = name;
     this.question = question;
     this.answers = answers;
