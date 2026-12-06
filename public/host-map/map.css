@@ -864,27 +864,27 @@ body {
 }
 
 #house-swe .house-label {
-  fill: #ff3158;
+  fill: #0057b8;
 }
 
 #house-qa .house-label {
-  fill: #ffba16;
+  fill: #21d789;
 }
 
 #house-data .house-label {
-  fill: #ff3983;
+  fill: #ff9d42;
 }
 
 #house-ml .house-label {
-  fill: #7551ff;
+  fill: #b15cff;
 }
 
 #house-devops .house-label {
-  fill: #168dff;
+  fill: #00a4ef;
 }
 
 #house-web .house-label {
-  fill: #15d79a;
+  fill: #ff318c;
 }
 
 .beacons path {
