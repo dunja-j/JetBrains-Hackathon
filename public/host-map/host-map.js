@@ -82,7 +82,9 @@ function createCharacter(name) {
   });
   label.textContent = displayName;
 
-  group.append(shadow, aura, head, body, leftArm, rightArm, leftLeg, rightLeg, labelBackground, label);
+  const artwork = createSvgElement('g', { transform: 'scale(3)' });
+  artwork.append(shadow, aura, head, body, leftArm, rightArm, leftLeg, rightLeg, labelBackground, label);
+  group.appendChild(artwork);
   characterLayer.appendChild(group);
   return group;
 }
