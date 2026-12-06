@@ -6,7 +6,8 @@ const characterCount = document.getElementById('character-count');
 const lastPosition = document.getElementById('last-position');
 const charactersByName = new Map();
 const demoMode = new URLSearchParams(window.location.search).get('demo') === '1';
-const avatarColors = ['#e9a36c', '#d5a5df', '#8fc5d0', '#e7ca70', '#e9897d', '#a8cf8a'];
+const avatarColors = ['#e9a36c', '#d5a5df', '#8fc5d0', '#e7ca70', '#e9897d'];
+let nextAvatarColorIndex = 0;
 const houseLocations = [
   { id: 'house-swe', name: 'SWE', x: -275, y: -150 },
   { id: 'house-qa', name: 'QA', x: -275, y: 175 },
@@ -29,16 +30,14 @@ function createSvgElement(tagName, attributes = {}) {
   return element;
 }
 
-function colorForName(name) {
-  let hash = 0;
-  for (const character of name) {
-    hash = (hash * 31 + character.charCodeAt(0)) | 0;
-  }
-  return avatarColors[Math.abs(hash) % avatarColors.length];
+function colorForNextPlayer() {
+  const color = avatarColors[nextAvatarColorIndex];
+  nextAvatarColorIndex = (nextAvatarColorIndex + 1) % avatarColors.length;
+  return color;
 }
 
 function createCharacter(name) {
-  const avatarColor = colorForName(name);
+  const avatarColor = colorForNextPlayer();
   const group = createSvgElement('g', {
     class: 'map-character',
     'data-character-name': name,
