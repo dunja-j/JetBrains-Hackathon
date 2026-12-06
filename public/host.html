@@ -1,26 +1,34 @@
-<!DOCTYPE html>
-<html lang="sr">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Host</title>
+  <meta name="theme-color" content="#17191c">
+  <title>Host — Village Map</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #17191c;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
-  <h1>Host</h1>
-  <ul id="results"></ul>
-
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="/PlayerHost.js"></script>
+  <iframe id="village-map" title="Village map" src="/host-map/index.html"></iframe>
   <script>
-    const socket = io();
-    // na svako (ponovno) povezivanje prijavi se kao host
-    socket.on('connect', () => socket.emit('host:join'));
-
-    socket.on('host:result', (result) => {
-      const li = document.createElement('li');
-      li.textContent = `${result.name}: ${result.answers.join(', ')}`;
-      document.getElementById('results').appendChild(li);
-    });
+    const mapFrame = document.getElementById('village-map');
+    if (mapFrame instanceof HTMLIFrameElement && new URLSearchParams(window.location.search).get('demo') === '1') {
+      mapFrame.src = '/host-map/index.html?demo=1';
+    }
   </script>
 </body>
 </html>
