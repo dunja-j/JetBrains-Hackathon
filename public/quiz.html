@@ -562,7 +562,10 @@
     const completionMessage = document.getElementById('completion-message');
     let playerName = '';
     let questionIndex = 0;
-    let latestSubmission = 0;
+
+    function sendAnswer(questionNumber, answerLetter) {
+      socket.emit('quiz:submit', playerName, questionNumber, answerLetter);
+    }
 
     function renderQuestion() {
       const question = questions[questionIndex];
@@ -593,29 +596,15 @@
       }
 
       const questionNumber = questionIndex + 1;
-      const submissionNumber = ++latestSubmission;
-      status.textContent = 'Šaljem odgovor...';
-      socket.emit('quiz:submit', {
-        name: playerName,
-        question: questionNumber,
-        answer: { id: option.id, text: option.text },
-        answers: [`Pitanje ${questionNumber}: ${option.id} - ${option.text}`],
-      }, (res) => {
-        if (submissionNumber !== latestSubmission) return;
-        if (!res?.ok) {
-          const error = res?.error || 'Slanje odgovora nije uspelo.';
-          status.textContent = error;
-          if (questionNumber === questions.length) completionMessage.textContent = error;
-          return;
-        }
-        status.textContent = questionNumber === questions.length ? 'Svi odgovori su uspešno poslati!' : '';
-        if (questionNumber === questions.length) completionMessage.textContent = 'Svi odgovori su uspešno poslati. Hvala na igranju!';
-      });
+      sendAnswer(questionNumber, option.id);
+      status.textContent = '';
 
       questionIndex += 1;
       if (questionIndex === questions.length) {
         questionStage.hidden = true;
         completion.hidden = false;
+        status.textContent = 'Svi odgovori su poslati!';
+        completionMessage.textContent = 'Svi odgovori su poslati. Hvala na igranju!';
         questionCount.textContent = `${questions.length} / ${questions.length} pitanja`;
         progressTrack.setAttribute('aria-valuenow', String(questions.length));
         progressFill.style.width = '100%';
@@ -646,6 +635,7 @@
         return;
       }
       playerName = nameInput.value;
+      sendAnswer(0, '');
       form.hidden = true;
       quiz.hidden = false;
       status.textContent = '';
