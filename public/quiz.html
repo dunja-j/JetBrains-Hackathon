@@ -816,6 +816,102 @@
       renderHouse(resultHouse);
     }
 
+    const houses = {
+      SWE: {
+        name: 'Software Engineer (Systems & Tools)',
+        color: '#0057b8',
+        surface: 'rgb(0 87 184 / 24%)',
+        message: 'Praviš alate koje koriste drugi programeri, kao što je IDE u kom pišeš kod. Tebe zanima kako stvari rade iznutra i kako da rade brže, a ovde ćeš baš to raditi.',
+        practices: [
+          'Compiler Optimizations in Kotlin/Native',
+          'Integration of an external terminal emulator into the IntelliJ Terminal',
+          'Software Engineering Intern in PhpStorm',
+          'Coroutine Profiler Glow-Up',
+          'Build process visualization for Incremental Compilation',
+          'DsPY-like prompt optimizer for Kotlin',
+        ],
+      },
+      DATA: {
+        name: 'Data Engineer / Analyst',
+        color: '#ff9d42',
+        surface: 'rgb(255 157 66 / 23%)',
+        message: 'Sakupljaš i sređuješ velike količine podataka, tako da firma iz njih može da donosi odluke. Ti voliš brojeve i red, a ovde od gomile podataka praviš nešto jasno i korisno.',
+        practices: [
+          'Data Engineer in People Domain',
+          'Creating reporting layer in DWH for BI',
+          'Data Quality Intern in Data Office',
+        ],
+      },
+      DevOps: {
+        name: 'Cloud / DevOps Engineer',
+        color: '#00a4ef',
+        surface: 'rgb(0 164 239 / 23%)',
+        message: 'Brineš se da serveri na kojima rade aplikacije budu stalno dostupni i da se sve što može automatizuje. Ti voliš red i sisteme koji rade sami od sebe, pa je ovo posao za tebe.',
+        practices: [
+          'Autoscaling of virtual machines in TeamCity Cloud',
+          'Predictive alerting for cloud metrics',
+        ],
+      },
+      WEB: {
+        name: 'Web / Frontend Developer',
+        color: '#ff318c',
+        surface: 'rgb(255 49 140 / 22%)',
+        message: 'Praviš delove sajtova i aplikacija koje ljudi vide i klikću: stranice, dugmiće, ekrane. Tebi je bitno da ono što praviš bude zgodno za korisnika, a ovde to vidiš odmah, na ekranu.',
+        practices: [
+          'React Router Migration: JetBrains.com',
+          'Build process visualization for Incremental Compilation',
+        ],
+      },
+      ML: {
+        name: 'ML / AI Researcher',
+        color: '#b15cff',
+        surface: 'rgb(177 92 255 / 23%)',
+        message: 'Isprobavaš nove ideje na AI modelima, recimo kako da ChatGPT manje izmišlja, i iz rezultata zaključuješ šta radi. Ti voliš da istražuješ i da se igraš sa podacima, a ovde ćeš raditi upravo to.',
+        practices: [
+          'Hallucination Detection',
+          'Learning to Reason with Small Models',
+          'Test Time Reinforcement Learning',
+          'DsPY-like prompt optimizer for Kotlin',
+          'Predictive alerting for cloud metrics',
+          'Coroutine Profiler Glow-Up',
+        ],
+      },
+      QA: {
+        name: 'QA Engineer',
+        color: '#21d789',
+        surface: 'rgb(33 215 137 / 22%)',
+        message: 'Testiraš programe pre nego što stignu do ljudi i tražiš greške koje su drugi prevideli. Ti primetiš i najsitniji detalj, a ovde je to tvoja supermoć.',
+        practices: [
+          'GameDev QA for Rider',
+          'Data Quality Intern in Data Office',
+        ],
+      },
+    };
+
+    function renderHouse(code) {
+      const house = houses[code];
+      if (!house) {
+        status.textContent = 'Nismo prepoznali kuću koju je server vratio.';
+        return;
+      }
+
+      document.body.classList.add('result-only');
+      document.body.classList.add('house-result');
+      document.body.style.setProperty('--house-accent', house.color);
+      document.body.style.setProperty('--house-surface', house.surface);
+      document.querySelector('.game-card').classList.add('house-result');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', house.color);
+      welcomeMessage.textContent = `Welcome to ${code}!`;
+      houseName.textContent = house.name;
+      houseMessage.textContent = house.message;
+      practiceList.replaceChildren(...house.practices.map((practice) => {
+        const item = document.createElement('li');
+        item.textContent = practice;
+        return item;
+      }));
+      welcomeMessage.focus();
+    }
+
     function sendAnswer(questionNumber, answerLetter) {
       socket.emit('quiz:submit', playerName, questionNumber, answerLetter, (...reply) => {
         if (reply.length >= 2) {
