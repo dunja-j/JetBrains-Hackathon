@@ -23,6 +23,12 @@
   </style>
 </head>
 <body>
-  <iframe title="Village map" src="/host-map/index.html"></iframe>
+  <iframe id="village-map" title="Village map" src="/host-map/index.html"></iframe>
+  <script>
+    const mapFrame = document.getElementById('village-map');
+    if (mapFrame instanceof HTMLIFrameElement && new URLSearchParams(window.location.search).get('demo') === '1') {
+      mapFrame.src = '/host-map/index.html?demo=1';
+    }
+  </script>
 </body>
 </html>
