@@ -888,7 +888,9 @@ body {
 }
 
 .beacons path {
-  filter: drop-shadow(0 0 2px currentColor);
+  fill: #d7d9dc;
+  opacity: 0.3;
+  filter: none;
 }
 
 .map-character {
