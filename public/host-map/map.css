@@ -618,3 +618,329 @@ h1 em {
     font-size: 7px;
   }
 }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #75a94c url('../resources/PNG/Default%20size/Tile/medievalTile_01.png') repeat;
+}
+
+#map-viewport {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: transparent;
+}
+
+#village-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+#village-map image {
+  image-rendering: pixelated;
+}
+
+.map-house {
+  filter: url(#house-shadow);
+}
+
+.house-sprite {
+  image-rendering: pixelated;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.map-house.is-shining .house-sprite {
+  animation: house-shine 1s ease-in-out infinite alternate;
+}
+
+.house-label-bg {
+  fill: rgba(31, 47, 31, 0.86);
+  stroke: rgba(255, 239, 181, 0.72);
+  stroke-width: 1.5;
+}
+
+.house-label {
+  fill: #fff3cc;
+  font: 700 12px 'DM Sans', 'Segoe UI', sans-serif;
+  letter-spacing: 1.2px;
+  text-anchor: middle;
+}
+
+.spawn-ring {
+  fill: rgba(255, 239, 181, 0.12);
+  stroke: rgba(255, 244, 202, 0.82);
+  stroke-dasharray: 4 5;
+  stroke-width: 2;
+}
+
+.spawn-center {
+  fill: #fff2bd;
+  stroke: #8d7441;
+  stroke-width: 2;
+}
+
+.spawn-label {
+  fill: #fff4d0;
+  font: 700 10px 'DM Sans', 'Segoe UI', sans-serif;
+  letter-spacing: 1px;
+  paint-order: stroke;
+  stroke: rgba(39, 61, 33, 0.88);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+  text-anchor: middle;
+}
+
+.map-character {
+  filter: drop-shadow(0 3px 2px rgba(28, 42, 27, 0.48));
+  pointer-events: none;
+}
+
+.character-aura {
+  opacity: 0.42;
+}
+
+.character-sprite {
+  image-rendering: pixelated;
+}
+
+.character-label-bg {
+  fill: rgba(27, 36, 31, 0.9);
+  stroke: rgba(255, 255, 255, 0.66);
+  stroke-width: 1;
+}
+
+.character-label {
+  fill: #fff;
+  font: 600 11px 'DM Sans', 'Segoe UI', sans-serif;
+  text-anchor: middle;
+}
+
+.map-status,
+.map-footer {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 244, 202, 0.25);
+  border-radius: 999px;
+  background: rgba(27, 43, 29, 0.78);
+  box-shadow: 0 4px 18px rgba(20, 42, 21, 0.2);
+  color: #fff5dc;
+  backdrop-filter: blur(7px);
+  font-size: 11px;
+}
+
+.map-status {
+  top: 18px;
+  left: 18px;
+  padding: 10px 14px;
+}
+
+.map-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e7bf73;
+  box-shadow: 0 0 9px rgba(231, 191, 115, 0.75);
+}
+
+.map-status-dot.is-connected {
+  background: #92d28b;
+  box-shadow: 0 0 9px rgba(146, 210, 139, 0.8);
+}
+
+.map-status-dot.is-disconnected {
+  background: #e88470;
+  box-shadow: 0 0 9px rgba(232, 132, 112, 0.75);
+}
+
+.map-footer {
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  justify-content: space-between;
+  width: fit-content;
+  max-width: calc(100% - 36px);
+  padding: 10px 15px;
+}
+
+.map-coordinate-hint {
+  color: #e7d6a5;
+}
+
+@keyframes house-shine {
+  from {
+    filter: drop-shadow(0 0 5px rgba(255, 237, 157, 0.8)) brightness(1.06);
+    transform: scale(1);
+  }
+  to {
+    filter: drop-shadow(0 0 16px rgba(255, 237, 157, 1)) brightness(1.22);
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 600px) {
+  .map-status {
+    top: 10px;
+    left: 10px;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .map-footer {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    gap: 7px;
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow: hidden;
+  background: #111315;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#map-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #111315;
+}
+
+#village-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.map-house {
+  filter: url(#house-shadow);
+}
+
+.house-sprite {
+  transition: filter 180ms ease;
+}
+
+.map-house.is-shining .house-sprite {
+  animation: house-shine 1s ease-in-out infinite alternate;
+}
+
+.house-label {
+  font: bold 20px Georgia, 'Times New Roman', serif;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #111315;
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+}
+
+#house-swe .house-label {
+  fill: #ff3158;
+}
+
+#house-qa .house-label {
+  fill: #ffba16;
+}
+
+#house-data .house-label {
+  fill: #ff3983;
+}
+
+#house-ml .house-label {
+  fill: #7551ff;
+}
+
+#house-devops .house-label {
+  fill: #168dff;
+}
+
+#house-web .house-label {
+  fill: #15d79a;
+}
+
+.beacons path {
+  filter: drop-shadow(0 0 2px currentColor);
+}
+
+.map-character {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  pointer-events: none;
+}
+
+.character-aura {
+  opacity: 0.32;
+}
+
+.character-shadow {
+  fill: #050608;
+}
+
+.character-pixel {
+  fill: #e0e2e5;
+  stroke: #9da0a4;
+  stroke-width: 0.5;
+}
+
+.character-label-bg {
+  fill: rgba(15, 17, 19, 0.92);
+  stroke: rgba(220, 223, 227, 0.72);
+  stroke-width: 0.6;
+}
+
+.character-label {
+  fill: #f0f1f3;
+  font: 600 7px 'Segoe UI', sans-serif;
+  text-anchor: middle;
+}
+
+.map-status,
+.map-footer {
+  display: none;
+  border: 1px solid rgba(220, 223, 227, 0.15);
+  background: rgba(15, 17, 19, 0.78);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  color: #d7d9dc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.map-coordinate-hint {
+  color: #aeb2b8;
+}
+
+@keyframes house-shine {
+  from {
+    filter: drop-shadow(0 0 4px rgba(255, 238, 151, 0.78)) brightness(1.05);
+  }
+  to {
+    filter: drop-shadow(0 0 14px rgba(255, 238, 151, 1)) brightness(1.28);
+  }
+}

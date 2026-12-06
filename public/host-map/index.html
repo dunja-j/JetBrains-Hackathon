@@ -3,14 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17191c" />
+  <meta name="theme-color" content="#111315" />
   <title>Village Map</title>
   <link rel="stylesheet" href="./map.css">
-  <script type="module" crossorigin src="./assets/index-DGapGeQ7.js"></script>
 </head>
 <body>
-<main id="map-viewport" role="img" aria-label="A village map with six differently colored homes, a meadow, and Kodee at the spawn point">
-  <div id="map-loading">Loading map…</div>
+<main id="map-viewport" aria-label="Village map with six houses around a central spawn point">
+  <svg id="village-map" viewBox="-500 -350 1000 700" preserveAspectRatio="none" role="img" aria-labelledby="map-title map-description">
+    <title id="map-title">Village map</title>
+    <desc id="map-description">SWE, QA, DATA, ML, DevOps, and WEB are arranged around the central spawn point at zero, zero.</desc>
+    <defs>
+      <filter id="house-shadow" x="-80%" y="-80%" width="260%" height="260%">
+        <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#050608" flood-opacity=".85" />
+      </filter>
+      <pattern id="building-texture" patternUnits="userSpaceOnUse" width="10" height="9">
+        <rect width="10" height="9" fill="#484a4d" />
+        <path d="M1 2h3M7 6h2M4 8h2" stroke="#66686b" stroke-width="1" />
+        <path d="M6 1h1M2 6h1" stroke="#303235" stroke-width="1" />
+      </pattern>
+      <radialGradient id="spawn-glow">
+        <stop offset="0" stop-color="#dce6ff" stop-opacity=".22" />
+        <stop offset="1" stop-color="#dce6ff" stop-opacity="0" />
+      </radialGradient>
+      <g id="pixel-building">
+        <ellipse cx="-4" cy="42" rx="54" ry="10" fill="#08090b" opacity=".8" />
+        <rect x="-46" y="-36" width="81" height="74" fill="#343639" />
+        <rect x="-44" y="-34" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="-18" y="-34" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="8" y="-34" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="-44" y="-11" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="-18" y="-11" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="8" y="-11" width="25" height="22" fill="url(#building-texture)" stroke="#ececed" stroke-width="1.7" />
+        <rect x="-44" y="12" width="25" height="24" fill="#696b6d" stroke="#ececed" stroke-width="1.7" />
+        <rect x="-18" y="12" width="25" height="24" fill="#626467" stroke="#ececed" stroke-width="1.7" />
+        <rect x="8" y="12" width="25" height="24" fill="#696b6d" stroke="#ececed" stroke-width="1.7" />
+        <path d="M-43-24h23m3 0H6m3 0h23M-43-1h23m3 0H6m3 0h23" stroke="#77797c" stroke-width="1" opacity=".75" />
+        <path d="M-12 36V17h15v19" fill="#17191b" stroke="#d5d6d7" stroke-width="1.4" />
+        <path d="M-8 22h7M12 19h12M12 25h8M-39 19h6m-6 7h10m20-5h5m-5 8h6" stroke="#414346" stroke-width="2" />
+        <rect x="35" y="-36" width="23" height="23" fill="#46484b" stroke="#f0f0f1" stroke-width="2" />
+        <rect x="39" y="-31" width="15" height="11" fill="#303235" stroke="#747679" stroke-width="1" />
+        <path d="M42-26h8m-8 3h8" stroke="#77797c" stroke-width="1" />
+        <rect x="35" y="-12" width="23" height="24" fill="#484a4d" stroke="#f0f0f1" stroke-width="2" />
+        <path d="M39 7 46-3l8 10M39 5l8-10 8 10" fill="none" stroke="#8a8c8f" stroke-width="2" />
+        <rect x="35" y="13" width="23" height="25" fill="#5b5d60" stroke="#f0f0f1" stroke-width="2" />
+        <path d="M39 19h5m4 0h6M39 27h13m-13 5h8" stroke="#414346" stroke-width="2" />
+        <rect x="-68" y="15" width="20" height="16" rx="3" fill="#282a2d" stroke="#08090b" stroke-width="2" />
+        <path d="M-64 19v8m5-8v8m5-8v8m5-8v8" stroke="#aeb0b2" stroke-width="2" />
+      </g>
+    </defs>
+
+    <rect x="-500" y="-350" width="1000" height="700" fill="#111315" />
+    <g aria-hidden="true" fill="#1b1e22">
+      <ellipse cx="-390" cy="-270" rx="255" ry="112" />
+      <ellipse cx="70" cy="-275" rx="185" ry="87" />
+      <ellipse cx="390" cy="-135" rx="115" ry="142" />
+      <ellipse cx="-390" cy="45" rx="150" ry="135" />
+      <ellipse cx="-270" cy="245" rx="178" ry="100" />
+      <ellipse cx="80" cy="278" rx="174" ry="75" />
+      <ellipse cx="370" cy="250" rx="210" ry="98" />
+      <ellipse cx="-8" cy="-160" rx="168" ry="58" />
+      <ellipse cx="0" cy="-5" rx="80" ry="43" />
+      <ellipse cx="285" cy="30" rx="116" ry="100" />
+      <ellipse cx="-280" cy="-48" rx="92" ry="50" />
+    </g>
+    <g class="star-field" aria-hidden="true" fill="#35383c">
+      <circle cx="-466" cy="-319" r="2"/><circle cx="-420" cy="-292" r="3"/><circle cx="-355" cy="-331" r="2"/><circle cx="-296" cy="-280" r="3"/>
+      <circle cx="-210" cy="-324" r="2"/><circle cx="-171" cy="-261" r="3"/><circle cx="-98" cy="-316" r="2"/><circle cx="-54" cy="-282" r="3"/>
+      <circle cx="47" cy="-330" r="3"/><circle cx="113" cy="-285" r="2"/><circle cx="173" cy="-321" r="3"/><circle cx="244" cy="-278" r="2"/>
+      <circle cx="309" cy="-328" r="2"/><circle cx="367" cy="-289" r="3"/><circle cx="452" cy="-316" r="2"/><circle cx="478" cy="-210" r="3"/>
+      <circle cx="-477" cy="-160" r="3"/><circle cx="-436" cy="-100" r="2"/><circle cx="-371" cy="-186" r="3"/><circle cx="-332" cy="-115" r="2"/>
+      <circle cx="-285" cy="-204" r="3"/><circle cx="-219" cy="-174" r="2"/><circle cx="-165" cy="-111" r="3"/><circle cx="-102" cy="-223" r="2"/>
+      <circle cx="-38" cy="-185" r="3"/><circle cx="33" cy="-116" r="2"/><circle cx="91" cy="-220" r="3"/><circle cx="149" cy="-167" r="2"/>
+      <circle cx="211" cy="-211" r="3"/><circle cx="271" cy="-163" r="2"/><circle cx="333" cy="-224" r="3"/><circle cx="423" cy="-90" r="2"/>
+      <circle cx="-465" cy="15" r="2"/><circle cx="-411" cy="92" r="3"/><circle cx="-343" cy="48" r="2"/><circle cx="-304" cy="148" r="3"/>
+      <circle cx="-238" cy="27" r="2"/><circle cx="-177" cy="115" r="3"/><circle cx="-121" cy="76" r="2"/><circle cx="-85" cy="181" r="3"/>
+      <circle cx="-31" cy="92" r="2"/><circle cx="52" cy="54" r="3"/><circle cx="103" cy="137" r="2"/><circle cx="158" cy="71" r="3"/>
+      <circle cx="220" cy="141" r="2"/><circle cx="272" cy="89" r="3"/><circle cx="342" cy="125" r="2"/><circle cx="424" cy="37" r="3"/>
+      <circle cx="-461" cy="250" r="3"/><circle cx="-398" cy="320" r="2"/><circle cx="-340" cy="281" r="3"/><circle cx="-257" cy="318" r="2"/>
+      <circle cx="-195" cy="260" r="3"/><circle cx="-118" cy="326" r="2"/><circle cx="-54" cy="274" r="3"/><circle cx="31" cy="321" r="2"/>
+      <circle cx="102" cy="259" r="3"/><circle cx="174" cy="319" r="2"/><circle cx="242" cy="275" r="3"/><circle cx="317" cy="326" r="2"/>
+      <circle cx="387" cy="282" r="3"/><circle cx="456" cy="327" r="2"/>
+    </g>
+    <g class="beacons" aria-hidden="true">
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-448 -239)" fill="#07c9c5"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-370 -248)" fill="#a8e800"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-188 -334)" fill="#db14bc"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-140 -240)" fill="#09c7c7"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-4 -326)" fill="#25d70c"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(164 -318)" fill="#e4ec00"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(286 -253)" fill="#27d910"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(367 -230)" fill="#d9e500"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(448 -335)" fill="#c9ed00"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-426 5)" fill="#d914b9"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-367 28)" fill="#d9ea00"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-138 57)" fill="#08c8c5"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(142 54)" fill="#d917ba"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(243 38)" fill="#a6e900"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(300 42)" fill="#a3e800"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-447 210)" fill="#2ad80b"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-370 292)" fill="#a8e800"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-188 328)" fill="#db14bc"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-138 318)" fill="#10c9c7"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(-4 330)" fill="#25d70c"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(164 321)" fill="#e4ec00"/>
+      <path d="M0-19c-6 0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(286 235)" fill="#26d80f"/>
+      <path d="M0-19c-6-0-8 9-8 15v15c0 6 3 10 8 10s8-4 8-10V-4c0-6-2-15-8-15z" transform="translate(448 173)" fill="#05c8c6"/>
+    </g>
+
+    <g id="spawn-point" aria-label="Spawn point at zero, zero">
+      <circle class="spawn-aura" cx="0" cy="0" r="54" fill="url(#spawn-glow)" />
+      <rect x="-37" y="-36" width="74" height="72" rx="21" fill="#090a0c" stroke="#08090b" stroke-width="4" />
+      <rect x="-31" y="-31" width="62" height="62" rx="17" fill="#aeb2b8" stroke="#676a70" stroke-width="3" />
+      <g fill="#d9dce0" aria-hidden="true">
+        <circle cx="-20" cy="-15" r="1.8"/><circle cx="-7" cy="-15" r="1.8"/><circle cx="7" cy="-15" r="1.8"/><circle cx="20" cy="-15" r="1.8"/>
+        <circle cx="-20" cy="0" r="1.8"/><circle cx="-7" cy="0" r="1.8"/><circle cx="7" cy="0" r="1.8"/><circle cx="20" cy="0" r="1.8"/>
+        <circle cx="-20" cy="15" r="1.8"/><circle cx="-7" cy="15" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/>
+      </g>
+    </g>
+
+    <g id="houses" aria-label="Village houses">
+      <g id="house-swe" class="map-house" data-x="-275" data-y="-150" transform="translate(-275 -150)" aria-label="SWE house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">SWE</text>
+      </g>
+      <g id="house-qa" class="map-house" data-x="-275" data-y="175" transform="translate(-275 175)" aria-label="QA house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">QA</text>
+      </g>
+      <g id="house-data" class="map-house" data-x="0" data-y="-245" transform="translate(0 -245)" aria-label="DATA house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">DATA</text>
+      </g>
+      <g id="house-ml" class="map-house" data-x="0" data-y="245" transform="translate(0 245)" aria-label="ML house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">ML</text>
+      </g>
+      <g id="house-devops" class="map-house" data-x="275" data-y="-150" transform="translate(275 -150)" aria-label="DevOps house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">DevOps</text>
+      </g>
+      <g id="house-web" class="map-house" data-x="275" data-y="175" transform="translate(275 175)" aria-label="WEB house">
+        <use class="house-sprite" href="#pixel-building" transform="scale(0.84 1.3)" />
+        <text class="house-label" x="0" y="-60">WEB</text>
+      </g>
+    </g>
+
+    <g id="characters" aria-label="Player characters"></g>
+  </svg>
+
+  <div class="map-status" aria-live="polite">
+    <span class="map-status-dot" id="connection-indicator"></span>
+    <span id="connection-label">Connecting to village…</span>
+  </div>
+  <div class="map-footer" aria-live="polite">
+    <span id="character-count">0 characters</span>
+    <span id="last-position">Waiting for position updates</span>
+    <span class="map-coordinate-hint">Center spawn · (0, 0)</span>
+  </div>
 </main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="./host-map.js"></script>
 </body>
 </html>
