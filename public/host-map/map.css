@@ -855,7 +855,7 @@ body {
 }
 
 .house-label {
-  font: bold 20px Georgia, 'Times New Roman', serif;
+  font: bold 40px Arial, sans-serif;
   text-anchor: middle;
   paint-order: stroke;
   stroke: #111315;
