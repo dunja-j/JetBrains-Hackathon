@@ -73,6 +73,23 @@ vm.runInNewContext(fs.readFileSync('public/host-map/host-map.js', 'utf8'), {
 const demoPlayer = window.charactersByName.get('Demo Player');
 assert.deepEqual([demoPlayer.x, demoPlayer.y], [0, 0]);
 assert.equal(window.houseLocations.length, 6);
+const demoArtwork = demoPlayer.element.children[0].children;
+const demoColor = demoArtwork[1].attributes.fill;
+assert.ok(demoArtwork.slice(2, 8).every((pixel) => pixel.style.fill === demoColor));
+assert.equal(window.updateCharacterPosition({ name: 'Bob', x: 0, y: 0 }), true);
+const bobArtwork = window.charactersByName.get('Bob').element.children[0].children;
+assert.notEqual(bobArtwork[1].attributes.fill, demoColor);
+assert.ok(bobArtwork.slice(2, 8).every((pixel) => pixel.style.fill === bobArtwork[1].attributes.fill));
+const firstFiveColors = [demoColor, bobArtwork[1].attributes.fill];
+for (const name of ['Player 3', 'Player 4', 'Player 5']) {
+  assert.equal(window.updateCharacterPosition({ name, x: 0, y: 0 }), true);
+  firstFiveColors.push(window.charactersByName.get(name).element.children[0].children[1].attributes.fill);
+}
+assert.equal(new Set(firstFiveColors).size, 5);
+assert.equal(window.updateCharacterPosition({ name: 'Player 6', x: 0, y: 0 }), true);
+assert.equal(window.charactersByName.get('Player 6').element.children[0].children[1].attributes.fill, demoColor);
+assert.equal(window.updateCharacterPosition({ name: 'Bob', x: 1, y: 1 }), true);
+assert.equal(window.charactersByName.get('Bob').element.children[0].children[1].attributes.fill, firstFiveColors[1]);
 
 for (const house of window.houseLocations) {
   demoTimer();
@@ -82,6 +99,8 @@ for (const house of window.houseLocations) {
 
 assert.equal(window.updateCharacterPosition({ name: ' Alice ', x: -275, y: -150 }), true);
 const alice = window.charactersByName.get('Alice');
+const aliceArtwork = alice.element.children[0].children;
+assert.ok(aliceArtwork.slice(2, 8).every((pixel) => pixel.style.fill === aliceArtwork[1].attributes.fill));
 assert.equal(elements.get('house-swe').classList.contains('is-shining'), true);
 assert.equal(window.updateCharacterPosition({ name: 'Alice', x: 0, y: 0 }), true);
 assert.equal(window.charactersByName.get('Alice'), alice);
