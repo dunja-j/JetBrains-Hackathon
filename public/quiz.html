@@ -25,6 +25,22 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
+    body.house-result {
+      background:
+        radial-gradient(ellipse at 14% 12%, var(--house-accent), transparent 38%),
+        radial-gradient(ellipse at 87% 82%, var(--house-surface), transparent 40%),
+        #191727;
+      transition: background 500ms ease;
+    }
+
+    body.result-only .hero,
+    body.result-only .quiz-meta,
+    body.result-only .progress-track,
+    body.result-only #status,
+    body.result-only .credit {
+      display: none;
+    }
+
     main {
       width: min(100%, 760px);
     }
@@ -38,6 +54,11 @@
       background: linear-gradient(145deg, rgb(43 39 63 / 96%), rgb(29 27 44 / 97%));
       box-shadow: 0 28px 90px rgb(5 4 14 / 45%), inset 0 1px rgb(255 255 255 / 8%);
       text-align: center;
+    }
+
+    .game-card.house-result {
+      border-color: var(--house-accent);
+      box-shadow: 0 28px 90px rgb(5 4 14 / 45%), 0 0 45px var(--house-surface), inset 0 1px rgb(255 255 255 / 8%);
     }
 
     .game-card::before,
@@ -339,6 +360,92 @@
       line-height: 1.6;
     }
 
+    .house-result-content {
+      display: grid;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .welcome-mascot {
+      position: relative;
+      width: min(100%, 210px);
+      margin: 0 auto;
+    }
+
+    .welcome-mascot img {
+      display: block;
+      width: 100%;
+      filter: drop-shadow(0 14px 22px rgb(0 0 0 / 28%));
+    }
+
+    .welcome-bubble {
+      position: absolute;
+      top: 4px;
+      right: -96px;
+      padding: 10px 16px;
+      border: 1px solid rgb(255 255 255 / 40%);
+      border-radius: 18px 18px 18px 4px;
+      color: #fff;
+      background: var(--house-accent);
+      box-shadow: 0 8px 24px var(--house-surface);
+      font-size: 1.05rem;
+      font-weight: 850;
+      transform: rotate(5deg);
+    }
+
+    .house-name {
+      margin: 0;
+      color: var(--house-accent);
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+      font-weight: 850;
+      line-height: 1.25;
+    }
+
+    .house-message {
+      max-width: 560px;
+      margin: 0 auto !important;
+      font-size: 1rem;
+    }
+
+    .house-practices {
+      padding: 20px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 20px;
+      background: rgb(12 11 22 / 32%);
+      text-align: left;
+    }
+
+    .house-practices h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .house-practices ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .house-practices li {
+      position: relative;
+      padding-left: 22px;
+      color: #e8e4f2;
+      line-height: 1.5;
+    }
+
+    .house-practices li::before {
+      position: absolute;
+      top: 0.65em;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--house-accent);
+      content: "";
+    }
+
     #status {
       min-height: 1.5em;
       margin: 18px 0 0;
@@ -395,6 +502,19 @@
         width: 70px;
         transform: translateX(50%) rotate(4deg);
       }
+
+      .welcome-mascot {
+        width: min(100%, 165px);
+      }
+
+      .welcome-bubble {
+        right: -64px;
+        padding: 8px 12px;
+      }
+
+      .house-practices {
+        padding: 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -441,8 +561,20 @@
             <div id="answers" class="answers"></div>
           </div>
           <div id="completion" hidden>
-            <h2>Kviz je završen!</h2>
-            <p id="completion-message">Šaljemo tvoje odgovore...</p>
+            <div class="house-result-content">
+              <div class="welcome-mascot">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodee-mascot-regular.svg" alt="Kodee ti čestita na rezultatu">
+                <span id="welcome-message" class="welcome-bubble" tabindex="-1"></span>
+              </div>
+              <h2 id="house-name" class="house-name"></h2>
+              <div>
+                <p id="house-message" class="house-message"></p>
+              </div>
+              <section class="house-practices" aria-labelledby="practices-heading">
+                <h3 id="practices-heading">Otvorene Prakse</h3>
+                <ul id="practice-list"></ul>
+              </section>
+            </div>
           </div>
         </section>
       </div>
@@ -559,9 +691,108 @@
     const questionText = document.getElementById('question-text');
     const answers = document.getElementById('answers');
     const completion = document.getElementById('completion');
-    const completionMessage = document.getElementById('completion-message');
+    const welcomeMessage = document.getElementById('welcome-message');
+    const houseName = document.getElementById('house-name');
+    const houseMessage = document.getElementById('house-message');
+    const practiceList = document.getElementById('practice-list');
     let playerName = '';
     let questionIndex = 0;
+
+    const houses = {
+      SWE: {
+        name: 'Software Engineer (Systems & Tools)',
+        color: '#0057b8',
+        surface: 'rgb(0 87 184 / 24%)',
+        message: 'Praviš alate koje koriste drugi programeri, kao što je IDE u kom pišeš kod. Tebe zanima kako stvari rade iznutra i kako da rade brže, a ovde ćeš baš to raditi.',
+        practices: [
+          'Compiler Optimizations in Kotlin/Native',
+          'Integration of an external terminal emulator into the IntelliJ Terminal',
+          'Software Engineering Intern in PhpStorm',
+          'Coroutine Profiler Glow-Up',
+          'Build process visualization for Incremental Compilation',
+          'DsPY-like prompt optimizer for Kotlin',
+        ],
+      },
+      DATA: {
+        name: 'Data Engineer / Analyst',
+        color: '#ff9d42',
+        surface: 'rgb(255 157 66 / 23%)',
+        message: 'Sakupljaš i sređuješ velike količine podataka, tako da firma iz njih može da donosi odluke. Ti voliš brojeve i red, a ovde od gomile podataka praviš nešto jasno i korisno.',
+        practices: [
+          'Data Engineer in People Domain',
+          'Creating reporting layer in DWH for BI',
+          'Data Quality Intern in Data Office',
+        ],
+      },
+      DevOps: {
+        name: 'Cloud / DevOps Engineer',
+        color: '#00a4ef',
+        surface: 'rgb(0 164 239 / 23%)',
+        message: 'Brineš se da serveri na kojima rade aplikacije budu stalno dostupni i da se sve što može automatizuje. Ti voliš red i sisteme koji rade sami od sebe, pa je ovo posao za tebe.',
+        practices: [
+          'Autoscaling of virtual machines in TeamCity Cloud',
+          'Predictive alerting for cloud metrics',
+        ],
+      },
+      WEB: {
+        name: 'Web / Frontend Developer',
+        color: '#ff318c',
+        surface: 'rgb(255 49 140 / 22%)',
+        message: 'Praviš delove sajtova i aplikacija koje ljudi vide i klikću: stranice, dugmiće, ekrane. Tebi je bitno da ono što praviš bude zgodno za korisnika, a ovde to vidiš odmah, na ekranu.',
+        practices: [
+          'React Router Migration: JetBrains.com',
+          'Build process visualization for Incremental Compilation',
+        ],
+      },
+      ML: {
+        name: 'ML / AI Researcher',
+        color: '#b15cff',
+        surface: 'rgb(177 92 255 / 23%)',
+        message: 'Isprobavaš nove ideje na AI modelima, recimo kako da ChatGPT manje izmišlja, i iz rezultata zaključuješ šta radi. Ti voliš da istražuješ i da se igraš sa podacima, a ovde ćeš raditi upravo to.',
+        practices: [
+          'Hallucination Detection',
+          'Learning to Reason with Small Models',
+          'Test Time Reinforcement Learning',
+          'DsPY-like prompt optimizer for Kotlin',
+          'Predictive alerting for cloud metrics',
+          'Coroutine Profiler Glow-Up',
+        ],
+      },
+      QA: {
+        name: 'QA Engineer',
+        color: '#21d789',
+        surface: 'rgb(33 215 137 / 22%)',
+        message: 'Testiraš programe pre nego što stignu do ljudi i tražiš greške koje su drugi prevideli. Ti primetiš i najsitniji detalj, a ovde je to tvoja supermoć.',
+        practices: [
+          'GameDev QA for Rider',
+          'Data Quality Intern in Data Office',
+        ],
+      },
+    };
+
+    function renderHouse(code) {
+      const house = houses[code];
+      if (!house) {
+        status.textContent = 'Nismo prepoznali kuću koju je server vratio.';
+        return;
+      }
+
+      document.body.classList.add('result-only');
+      document.body.classList.add('house-result');
+      document.body.style.setProperty('--house-accent', house.color);
+      document.body.style.setProperty('--house-surface', house.surface);
+      document.querySelector('.game-card').classList.add('house-result');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', house.color);
+      welcomeMessage.textContent = `Welcome to ${code}!`;
+      houseName.textContent = house.name;
+      houseMessage.textContent = house.message;
+      practiceList.replaceChildren(...house.practices.map((practice) => {
+        const item = document.createElement('li');
+        item.textContent = practice;
+        return item;
+      }));
+      welcomeMessage.focus();
+    }
 
     function sendAnswer(questionNumber, answerLetter) {
       socket.emit('quiz:submit', playerName, questionNumber, answerLetter);
@@ -604,10 +835,10 @@
         questionStage.hidden = true;
         completion.hidden = false;
         status.textContent = 'Svi odgovori su poslati!';
-        completionMessage.textContent = 'Svi odgovori su poslati. Hvala na igranju!';
         questionCount.textContent = `${questions.length} / ${questions.length} pitanja`;
         progressTrack.setAttribute('aria-valuenow', String(questions.length));
         progressFill.style.width = '100%';
+        renderHouse('SWE');
         return;
       }
       renderQuestion();
