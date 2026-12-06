@@ -2,13 +2,15 @@ const express = require('express');
 const http = require('http');
 const path = require('path');
 const { Server } = require('socket.io');
-const PlayerQuiz = require('./models/PlayerQuiz');
-const PlayerHost = require('./models/PlayerHost');
+const Player = require('./models/Player');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 const PORT = process.env.PORT || 3000;
+
+// aktivni igraci: socket.id -> Player
+const players = new Map();
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -30,6 +32,10 @@ io.on('connection', (socket) => {
     const rejectSubmission = (error) => {
       if (replyToPlayer) replyToPlayer({ ok: false, error });
     };
+    // salje hostu ime i poziciju igraca
+    const sendToHost = (name, x, y) => {
+      io.to('host').emit('host:result', { name, x, y });
+    };
     const name = String(data?.name ?? '').trim().slice(0, 30);
     if (!name) return rejectSubmission('Unesi ime.');
     if (!Number.isInteger(data?.question) || data.question < 0) {
@@ -40,18 +46,38 @@ io.on('connection', (socket) => {
       return rejectSubmission('Odgovor mora biti jedan znak.');
     }
 
-    const playerQuiz = new PlayerQuiz(name, data.question, data.answer);
-    const playerHost = new PlayerHost(playerQuiz.name, 0, 0);
-    // ovde kasnije ide obrada (npr. bodovanje)
-    io.to('host').emit('host:result', {
-      playerId: socket.id,
-      ...playerQuiz,
-      playerHost,
-      answers: playerQuiz.answer ? [playerQuiz.answer] : [],
-      sentAt: Date.now(),
-    });
+    // start: novi igrac u centru
+    if (isPlayerStart) {
+      const player = new Player(name);
+      players.set(socket.id, player);
+      sendToHost(name, player.x, player.y);
+      if (replyToPlayer) replyToPlayer({ ok: true });
+      return;
+    }
+
+    const player = players.get(socket.id);
+    if (!player) return rejectSubmission('Prvo se prijavi.');
+
+    let result;
+    try {
+      result = player.answerQuestion(data.question, data.answer);
+    } catch (e) {
+      return rejectSubmission(e.message);
+    }
+
+    // nova pozicija hostu; posle 10. pitanja to su koordinate kucice kategorije
+    let x = result.x;
+    let y = result.y;
+    if (result.done) {
+      [x, y] = Player.categoryPositionMap.get(result.category);
+      socket.emit('quiz:result', { name: result.name, category: result.category });
+    }
+    sendToHost(name, x, y);
+
     if (replyToPlayer) replyToPlayer({ ok: true });
   });
+
+  socket.on('disconnect', () => players.delete(socket.id));
 });
 
 server.listen(PORT, '0.0.0.0', () => {
