@@ -38,6 +38,7 @@ function colorForName(name) {
 }
 
 function createCharacter(name) {
+  const avatarColor = colorForName(name);
   const group = createSvgElement('g', {
     class: 'map-character',
     'data-character-name': name,
@@ -57,7 +58,7 @@ function createCharacter(name) {
     cx: 0,
     cy: -9,
     r: 11,
-    fill: colorForName(name),
+    fill: avatarColor,
   });
   const head = createSvgElement('rect', { class: 'character-pixel', x: -3, y: -20, width: 6, height: 6, rx: 1 });
   const body = createSvgElement('rect', { class: 'character-pixel', x: -4, y: -13, width: 8, height: 8 });
@@ -65,6 +66,9 @@ function createCharacter(name) {
   const rightArm = createSvgElement('rect', { class: 'character-pixel', x: 5, y: -12, width: 2, height: 7 });
   const leftLeg = createSvgElement('rect', { class: 'character-pixel', x: -4, y: -4, width: 3, height: 4 });
   const rightLeg = createSvgElement('rect', { class: 'character-pixel', x: 1, y: -4, width: 3, height: 4 });
+  for (const pixel of [head, body, leftArm, rightArm, leftLeg, rightLeg]) {
+    pixel.style.fill = avatarColor;
+  }
   const displayName = name.length > 26 ? `${name.slice(0, 25)}…` : name;
   const labelWidth = Math.min(100, Math.max(34, displayName.length * 4 + 10));
   const labelBackground = createSvgElement('rect', {
