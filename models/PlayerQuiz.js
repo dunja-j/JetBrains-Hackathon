@@ -1,7 +1,8 @@
 class PlayerQuiz {
-  constructor(name, answers = []) {
+  constructor(name, question, answer) {
     this.name = name;
-    this.answers = answers;
+    this.question = question;
+    this.answer = answer;
   }
 }
 
