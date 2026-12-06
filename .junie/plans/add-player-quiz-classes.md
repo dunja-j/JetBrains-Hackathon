@@ -28,13 +28,13 @@ Socket.IO serializes instance properties, not class definitions. The server will
 Create `models/Player.js` as a CommonJS class. Represent the selected `vector<int>` field as `answers`, a JavaScript array; leave all existing modules and entry points unchanged.
 
 ### Follow-up Request
-Integrate the quiz frontend changes that have been merged into `main` into the current branch, preserving unrelated local work.
+Rebase the backend branch onto `main`, resolve frontend conflicts by keeping `main`'s version, and preserve the backend work.
 
 ### Proposed Files and Integration
 - Add `models/PlayerQuiz.js` to represent the submitted fields (`name`, `question`, and `answer`).
 - Update the backend class and handler to use `name`, `question`, and `answer`; document the incoming request shape.
 - Keep `host:result` compatible with the host's `answers` array display.
-- Leave `public/quiz.html` unchanged; update `public/host.html` only to load `PlayerHost.js`, preserving its existing events and result display.
+- Preserve `main`'s `public/quiz.html`; update `public/host.html` only to load `PlayerHost.js`, preserving its existing events and result display.
 - Add `public/PlayerHost.js` with `name`, `x`, and `y` fields, then load it from `public/host.html`.
 - Add `models/PlayerHost.js` with the same fields, then import it from `server.js`; leave host registration messages unchanged.
 - Construct `PlayerHost` after validating `PlayerQuiz`; include its `name`, `x`, and `y` in the existing result payload without removing fields used by the host page.
@@ -83,5 +83,6 @@ Add `models/Player.js` with `name`, `question`, `answers`, `x`, and `y`; make no
 
 ### ✓ Step 7: Integrate quiz frontend changes from main
 - Inspect the current branch, working tree, and available remote branches.
-- Integrate the quiz frontend changes from `main` into the current branch without discarding unrelated local work.
+- Rebase the current backend branch onto the latest `origin/main`, keeping `main`'s frontend files when resolving conflicts.
+- Preserve backend changes and avoid pushing the rewritten branch.
 - Verify the resulting quiz submission flow and review the final diff.
