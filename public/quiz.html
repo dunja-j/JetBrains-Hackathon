@@ -72,11 +72,9 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(112px, 22vw, 184px);
-      align-items: center;
-      gap: clamp(12px, 4vw, 38px);
+      position: relative;
       margin: 0 auto 34px;
+      padding: 10px 0 0;
     }
 
     .brand-copy {
@@ -119,8 +117,10 @@
     }
 
     .mascot-wrap {
-      position: relative;
-      flex: 0 0 clamp(112px, 22vw, 184px);
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: clamp(76px, 11vw, 100px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
@@ -237,6 +237,106 @@
     #start:disabled {
       cursor: wait;
       opacity: 0.7;
+    }
+
+    .quiz-area {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #c9c4da;
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: #211f31;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff7b54, #f44591 54%, #9a65ff);
+      transition: width 180ms ease;
+    }
+
+    #question-text,
+    #completion h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      line-height: 1.35;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer-option {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 16px;
+      color: #f7f5ff;
+      background: #211f31;
+      font: inherit;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .answer-option:hover {
+      transform: translateY(-2px);
+      border-color: #9a80db;
+      background: #2b2740;
+    }
+
+    .answer-option:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .answer-letter {
+      flex: 0 0 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(182 154 255 / 30%);
+      border-radius: 10px;
+      color: #c3b4ff;
+      background: rgb(182 154 255 / 10%);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    #completion {
+      padding: 28px 8px;
+      text-align: center;
+    }
+
+    #completion p {
+      margin: 0;
+      color: #d7d2e7;
+      line-height: 1.6;
     }
 
     #status {
@@ -359,9 +459,8 @@
       }
 
       .hero {
-        grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 120px);
-        gap: 14px;
-        margin-bottom: 30px;
+        margin-bottom: 26px;
+        padding: 0 0 78px;
       }
 
       .eyebrow {
@@ -374,7 +473,11 @@
       }
 
       .mascot-wrap {
-        flex-basis: clamp(88px, 26vw, 120px);
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        width: 70px;
+        transform: translateX(50%) rotate(4deg);
       }
     }
 
@@ -395,7 +498,7 @@
         <div class="brand-copy">
           <p class="eyebrow">Izaberi svoj put kroz kod</p>
           <h1 id="title">Sorting <span>Kodee</span></h1>
-          <p class="tagline">Saznaj kom <strong>branch-u</strong> pripadaš!</p>
+          <p class="tagline">Saznaj kom <strong>BRANCH-u</strong> pripadaš!</p>
         </div>
         <div class="mascot-wrap">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodee-mascot-regular.svg" alt="Kodee, Kotlin maskota JetBrainsa">
@@ -519,7 +622,7 @@
         ],
       },
       {
-        text: 'Šta ti najviše smeta kad radiš u timu?',
+        text: 'Šta te najviše nervira kad radiš u timu?',
         options: [
           { id: 'a', text: 'kad niko ne zna ko šta radi i dokle je stigao' },
           { id: 'b', text: 'kad je nešto urađeno kako treba, ali izgleda traljavo' },
