@@ -74,7 +74,7 @@ function createCharacter(name) {
   const labelBackground = createSvgElement('rect', {
     class: 'character-label-bg',
     x: -labelWidth / 2,
-    y: -33,
+    y: 5,
     width: labelWidth,
     height: 10,
     rx: 4,
@@ -82,7 +82,7 @@ function createCharacter(name) {
   const label = createSvgElement('text', {
     class: 'character-label',
     x: 0,
-    y: -25,
+    y: 13,
   });
   label.textContent = displayName;
 
