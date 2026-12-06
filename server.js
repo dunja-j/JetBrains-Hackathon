@@ -70,7 +70,7 @@ io.on('connection', (socket) => {
     let y = result.y;
     if (result.done) {
       [x, y] = Player.categoryPositionMap.get(result.category);
-      socket.emit('quiz:result', { name: result.name, category: result.category });
+      socket.emit('quiz:result', { name: result.name, house: result.category });
     }
     sendToHost(name, x, y);
 
