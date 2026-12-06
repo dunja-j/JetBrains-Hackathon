@@ -561,7 +561,8 @@
             <div id="answers" class="answers"></div>
           </div>
           <div id="completion" hidden>
-            <div class="house-result-content">
+            <p id="result-waiting" role="status">Čekamo da server izračuna tvoju kuću...</p>
+            <div id="house-result-content" class="house-result-content" hidden>
               <div class="welcome-mascot">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodee-mascot-regular.svg" alt="Kodee ti čestita na rezultatu">
                 <span id="welcome-message" class="welcome-bubble" tabindex="-1"></span>
@@ -691,12 +692,15 @@
     const questionText = document.getElementById('question-text');
     const answers = document.getElementById('answers');
     const completion = document.getElementById('completion');
+    const resultWaiting = document.getElementById('result-waiting');
+    const houseResultContent = document.getElementById('house-result-content');
     const welcomeMessage = document.getElementById('welcome-message');
     const houseName = document.getElementById('house-name');
     const houseMessage = document.getElementById('house-message');
     const practiceList = document.getElementById('practice-list');
     let playerName = '';
     let questionIndex = 0;
+    let quizFinished = false;
 
     const houses = {
       SWE: {
@@ -770,20 +774,25 @@
       },
     };
 
+    socket.on('quiz:result', handleHouseResult);
+
     function renderHouse(code) {
-      const house = houses[code];
+      const houseCode = Object.keys(houses).find((key) => key.toLowerCase() === String(code).trim().toLowerCase());
+      const house = houses[houseCode];
       if (!house) {
         status.textContent = 'Nismo prepoznali kuću koju je server vratio.';
         return;
       }
 
+      resultWaiting.hidden = true;
+      houseResultContent.hidden = false;
       document.body.classList.add('result-only');
       document.body.classList.add('house-result');
       document.body.style.setProperty('--house-accent', house.color);
       document.body.style.setProperty('--house-surface', house.surface);
       document.querySelector('.game-card').classList.add('house-result');
       document.querySelector('meta[name="theme-color"]').setAttribute('content', house.color);
-      welcomeMessage.textContent = `Welcome to ${code}!`;
+      welcomeMessage.textContent = `Welcome to ${houseCode}!`;
       houseName.textContent = house.name;
       houseMessage.textContent = house.message;
       practiceList.replaceChildren(...house.practices.map((practice) => {
@@ -794,8 +803,32 @@
       welcomeMessage.focus();
     }
 
+    function handleHouseResult(usernameOrResult, houseCode) {
+      let username = usernameOrResult;
+      let resultHouse = houseCode;
+
+      if (usernameOrResult && typeof usernameOrResult === 'object') {
+        username = usernameOrResult.username ?? usernameOrResult.name;
+        resultHouse = usernameOrResult.house ?? usernameOrResult.houseCode;
+      }
+
+      if (!quizFinished || username !== playerName || typeof resultHouse !== 'string') return;
+      renderHouse(resultHouse);
+    }
+
     function sendAnswer(questionNumber, answerLetter) {
-      socket.emit('quiz:submit', playerName, questionNumber, answerLetter);
+      socket.emit('quiz:submit', playerName, questionNumber, answerLetter, (...reply) => {
+        if (reply.length >= 2) {
+          handleHouseResult(reply[0], reply[1]);
+          return;
+        }
+
+        const result = reply[0];
+        if (result && typeof result === 'object') {
+          if (result.ok === false) status.textContent = result.error || 'Server nije prihvatio odgovor.';
+          if (result.username !== undefined || result.name !== undefined) handleHouseResult(result);
+        }
+      });
     }
 
     function renderQuestion() {
@@ -827,20 +860,22 @@
       }
 
       const questionNumber = questionIndex + 1;
-      sendAnswer(questionNumber, option.id);
       status.textContent = '';
 
       questionIndex += 1;
       if (questionIndex === questions.length) {
+        quizFinished = true;
         questionStage.hidden = true;
         completion.hidden = false;
-        status.textContent = 'Svi odgovori su poslati!';
+        resultWaiting.hidden = false;
+        houseResultContent.hidden = true;
         questionCount.textContent = `${questions.length} / ${questions.length} pitanja`;
         progressTrack.setAttribute('aria-valuenow', String(questions.length));
         progressFill.style.width = '100%';
-        renderHouse('SWE');
+        sendAnswer(questionNumber, option.id);
         return;
       }
+      sendAnswer(questionNumber, option.id);
       renderQuestion();
     }
 
